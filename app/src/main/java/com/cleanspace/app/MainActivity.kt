@@ -16,6 +16,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -23,6 +24,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.launch
 import java.util.Locale
 
 data class LargeFile(val name: String, val size: Long, val uri: android.net.Uri, val mime: String?)
@@ -66,6 +68,7 @@ class MainActivity : ComponentActivity() {
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun CleanSpaceScreen(onChooseFolder: () -> Unit, onScan: suspend () -> List<LargeFile>, onDelete: (List<LargeFile>) -> Unit, total: Long, free: Long) {
     var files by remember { mutableStateOf<List<LargeFile>>(emptyList()) }
