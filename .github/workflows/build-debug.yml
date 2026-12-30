@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - clean-room
     paths:
       - ".github/workflows/build-debug.yml"
       - "app/**"
